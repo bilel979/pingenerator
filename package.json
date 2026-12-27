@@ -1,0 +1,42 @@
+{
+  "name": "pin-generator",
+  "version": "40.0.0",
+  "description": "Pinterest pin generator",
+  "main": "main.js",
+  "author": "You",
+  "scripts": {
+    "start": "electron .",
+    "fonts": "node scripts/fetch-fonts.js",
+    "postinstall": "node scripts/fetch-fonts.js",
+    "prebuild": "node scripts/fetch-fonts.js",
+    "build": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.example.pingenerator",
+    "productName": "Pin Generator",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**",
+      "build/icon.png"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico"
+    }
+  }
+}

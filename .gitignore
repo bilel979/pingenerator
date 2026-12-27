@@ -1,0 +1,12 @@
+node_modules/
+dist/
+**/dist/
+build/
+out/
+*.exe
+*.msi
+*.dmg
+*.zip
+*.7z
+.env
+.env.*

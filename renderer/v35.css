@@ -1,0 +1,116 @@
+/* v35.css - Pin Generator v35: UX / UI polish (loaded after the inline styles of index.html) */
+:root{--pg-r:14px;--pg-sh:0 1px 2px rgba(0,0,0,.06),0 6px 18px rgba(40,20,30,.07);--pg-sh2:0 10px 30px rgba(40,20,30,.2)}
+html[data-theme="dark"]{--bg:#17131a;--surface:#221d26;--text:#f2ecef;--muted:#a69ba1;--line:#3d3441;color-scheme:dark}
+html[data-theme="light"]{--bg:#faf7f5;--surface:#fff;--text:#2a2326;--muted:#7a6f73;--line:#e0d6da;color-scheme:light}
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased}
+.card{border-radius:var(--pg-r);box-shadow:var(--pg-sh);scroll-margin-top:84px}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--muted) 45%,transparent);border-radius:99px;border:2px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-thumb:hover{background:var(--muted);background-clip:content-box}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input[type=text]:focus,input[type=password]:focus,input[type=search]:focus,textarea:focus,select:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)}
+kbd{font:600 11px/1 system-ui;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 5px;background:var(--bg);color:var(--muted)}
+
+/* buttons */
+.btn{transition:transform .12s,filter .15s,box-shadow .15s,border-color .15s}
+.btn:hover:not(:disabled){filter:brightness(1.07);box-shadow:0 4px 12px rgba(230,0,35,.25)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn.sec:hover:not(:disabled){filter:none;box-shadow:none;border-color:var(--accent)}
+.opt{transition:border-color .12s,box-shadow .12s,transform .12s}
+.opt:hover{transform:translateY(-1px)}
+
+/* sidebar: scrolls on its own, so the pins stay in view while you edit */
+@media (min-width:861px){
+  .grid>.card:first-child{position:sticky;top:78px;max-height:calc(100vh - 94px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+}
+.pg-jump{position:sticky;top:0;z-index:6;display:flex;flex-wrap:wrap;gap:6px;margin:-16px -16px 12px;padding:10px 16px;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);border-radius:var(--pg-r) var(--pg-r) 0 0}
+.pg-jump button{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:999px;padding:3px 10px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:border-color .12s,color .12s}
+.pg-jump button:hover{border-color:var(--accent);color:var(--accent)}
+.pg-jump .pg-all{margin-left:auto;border-style:dashed;color:var(--muted)}
+.pg-sect{border-top:1px solid var(--line);scroll-margin-top:58px}
+.pg-sect:first-of-type{border-top:0}
+.card .pg-sect>label.h{display:flex;align-items:center;gap:6px;margin:12px 0 8px;padding:4px 2px;border-radius:8px;cursor:pointer;user-select:none}
+.card .pg-sect:first-of-type>label.h{margin-top:0}
+.card .pg-sect>label.h:hover{color:var(--accent)}
+.pg-sect>label.h::before{content:"";flex:0 0 auto;width:7px;height:7px;margin:0 5px 3px 3px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .15s}
+.pg-sect.is-collapsed>label.h{margin-bottom:6px}
+.pg-sect.is-collapsed>label.h::before{transform:rotate(-45deg);margin-bottom:0}
+.pg-sect.is-collapsed>.pg-body{display:none}
+.pg-body{padding-bottom:6px}
+/* the Generate button is always visible */
+.gen-bar{position:sticky;bottom:0;z-index:6;margin:16px -16px -16px!important;padding:12px 16px 14px;background:linear-gradient(to top,var(--surface) 82%,color-mix(in srgb,var(--surface) 0%,transparent));border-top:1px solid var(--line);border-radius:0 0 var(--pg-r) var(--pg-r)}
+.gen-bar #pgInfo{flex:1 0 100%;margin:0!important}
+.gen-bar .btn#gen{padding:11px 26px;font-size:15px;box-shadow:0 4px 14px rgba(230,0,35,.3)}
+
+/* steps in the top bar */
+.pg-steps{display:flex;align-items:center;gap:4px;margin-left:8px;flex-wrap:wrap}
+.pg-step{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:5px 12px 5px 6px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.pg-step:hover{border-color:var(--accent)}
+.pg-step i{width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--muted);display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:800}
+.pg-step small{color:var(--muted);font-weight:600;font-size:12px}
+.pg-step.done i{background:#22a06b;color:#fff}
+.pg-step.next{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.pg-step.next i{background:var(--accent);color:#fff}
+.pg-sep{width:12px;height:2px;border-radius:2px;background:var(--line)}
+.pg-theme{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;margin-left:6px;padding:0;transition:border-color .15s,color .15s}
+.pg-theme:hover{border-color:var(--accent);color:var(--accent)}
+.pg-theme svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* toasts: messages are visible wherever you are on the page */
+#pg-toasts{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:500;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:min(580px,calc(100vw - 24px))}
+.pg-toast{pointer-events:auto;cursor:pointer;background:#26202b;color:#fff;border-radius:12px;border-left:4px solid #19b5ff;padding:10px 16px;box-shadow:var(--pg-sh2);font-size:13px;line-height:1.45;max-width:100%;word-break:break-word;animation:pgin .22s ease}
+.pg-toast.err{border-left-color:#ff5a5f}.pg-toast.ok{border-left-color:#22c58b}
+.pg-toast.out{opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
+
+/* pins */
+.out{grid-template-columns:repeat(auto-fill,minmax(var(--pinw,190px),1fr))}
+.cw canvas{transition:box-shadow .15s,border-color .15s}
+.pin:hover .cw canvas{box-shadow:var(--pg-sh2);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+.edt,.selb,.del{transition:background .15s,transform .12s}
+.edt:hover,.selb:hover,.del:hover{transform:scale(1.1)}
+.pg-zoom{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto!important;font-size:12px;font-weight:600;color:var(--muted)}
+.pg-zoom input{width:110px;accent-color:var(--accent);padding:0}
+.pg-empty{border:2px dashed var(--line);border-radius:14px;padding:34px 18px!important;color:var(--text)!important}
+.pg-empty svg{width:54px;height:54px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.pg-empty h3{margin:10px 0 12px;font:700 18px Georgia,serif}
+.pg-empty ol{display:inline-block;text-align:left;margin:0 0 16px;padding-left:22px;line-height:1.9;color:var(--muted)}
+.pg-empty ol b{color:var(--text)}
+.thumbs div{width:64px;height:64px;transition:transform .12s,box-shadow .12s}
+.thumbs div:hover{transform:scale(1.07);box-shadow:var(--pg-sh2);z-index:2}
+
+/* template search */
+.pg-tsearch{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.pg-tsearch input{flex:1;min-width:0}
+.pg-tsearch span{font-size:12px;color:var(--muted);white-space:nowrap}
+.pg-noresult{grid-column:1/-1;color:var(--muted);text-align:center;padding:26px 8px}
+.tpls{max-height:min(620px,72vh)}
+
+/* modals */
+.ov{animation:pgfade .15s ease;backdrop-filter:blur(2px)}
+.ov .wpbox,.ov .edbox{animation:pgpop .18s ease}
+@keyframes pgfade{from{opacity:0}to{opacity:1}}
+@keyframes pgpop{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes pgin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+@media (max-width:860px){
+  .pg-jump{top:64px}
+  .gen-bar{bottom:0}
+  .pg-steps{width:100%;margin:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* compact top bar: the Images step already shows the image count, undo / redo / theme sit on the right */
+.nb-count{display:none}
+.topnav .hist{margin-left:auto}
+.pg-step{padding:4px 10px 4px 5px;font-size:12.5px;gap:6px}
+.pg-step i{width:20px;height:20px;font-size:11px}
+.pg-sep{width:8px}
+.pg-steps{margin-left:4px;gap:3px}
+.nb{padding:10px 15px}
+@media (max-width:1380px){.nb small{display:none}.hist-st{display:none}}
+.nb small{display:none}
+.hist-st{min-width:0}
+.pg-theme{margin-left:2px}
+@media (max-width:1500px){.hist-st{display:none}}
